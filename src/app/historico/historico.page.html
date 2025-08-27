@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Histórico de Importações</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card *ngIf="historico">
+    <ion-card-header>
+      <ion-card-title>Detalhes do Usuário</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Nome:</strong> {{ historico.nomeCompleto }}</p>
+      <p><strong>Email:</strong> {{ historico.email }}</p>
+      <p><strong>Morada:</strong> {{ historico.morada }}</p>
+      <p><strong>Contacto:</strong> {{ historico.contacto }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card *ngIf="historico.despesas">
+    <ion-card-header>
+      <ion-card-title>Despesas de Importação</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>CIF em MT:</strong> {{ historico.despesas.cifMT | number:'1.2-2' }}</p>
+      <p><strong>Direitos Aduaneiros:</strong> {{ historico.despesas.direitosAduaneiros | number:'1.2-2' }}</p>
+      <p><strong>ICE:</strong> {{ historico.despesas.ice | number:'1.2-2' }}</p>
+      <p><strong>IVA:</strong> {{ historico.despesas.iva | number:'1.2-2' }}</p>
+      <p><strong>Estimativa Total:</strong> {{ historico.despesas.estimativaTotal | number:'1.2-2' }} MT</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

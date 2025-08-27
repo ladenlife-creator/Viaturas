@@ -1,0 +1,61 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Resultados da Importação</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Detalhes das Despesas</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <!-- Listagem de despesas -->
+      <p><strong>CIF em MT:</strong> {{ despesas.cifMT | number:'1.2-2' }}</p>
+      <p><strong>Direitos Aduaneiros:</strong> {{ despesas.direitosAduaneiros | number:'1.2-2' }}</p>
+      <p><strong>ICE:</strong> {{ despesas.ice | number:'1.2-2' }}</p>
+      <p><strong>IVA:</strong> {{ despesas.iva | number:'1.2-2' }}</p>
+      <p><strong>Taxas Aduaneiras:</strong> {{ despesas.taxasAduaneiras | number:'1.2-2' }}</p>
+      <p><strong>Taxas de Rádio:</strong> {{ despesas.taxasRadio | number:'1.2-2' }}</p>
+      <p><strong>MCNet:</strong> {{ despesas.mcnet | number:'1.2-2' }}</p>
+      <p><strong>Kudumba:</strong> {{ despesas.kudumba | number:'1.2-2' }}</p>
+      <p><strong>Agente de Navegação:</strong> {{ despesas.agenteNavegacao | number:'1.2-2' }}</p>
+      <p><strong>INATTER:</strong> {{ despesas.inatter | number:'1.2-2' }}</p>
+      <p><strong>Registro Automóvel:</strong> {{ despesas.registroAutomovel | number:'1.2-2' }}</p>
+      <p><strong>Chapa de Matrícula:</strong> {{ despesas.chapaMatricula | number:'1.2-2' }}</p>
+      <p><strong>MCTL Parqueamento:</strong> {{ despesas.mctlParqueamento | number:'1.2-2' }}</p>
+
+      <!-- Estimativa Total -->
+      <div 
+        style="color: #fff; font-size: 18px; font-weight: bold; margin: 10px 0; padding: 10px; background-color: #4CAF50; border-radius: 8px; text-align: center; box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);">
+        <strong>Estimativa Total:</strong> 
+        <span>{{ despesas.estimativaTotal | number:'1.2-2' }} MT</span>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Caixa de Email e Ações -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Ações</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item>
+        <ion-label position="floating">Email</ion-label>
+        <ion-input 
+          type="email" 
+          [(ngModel)]="email" 
+          placeholder="Digite seu email" 
+          required>
+        </ion-input>
+      </ion-item>
+
+      <!-- Botões de ações -->
+      <ion-button expand="full" color="primary" (click)="cadastrar()">Cadastrar-se</ion-button>
+      <ion-button expand="full" color="secondary" (click)="exibirResumo()">Histórico</ion-button>
+      <ion-button expand="full" color="tertiary" (click)="Arquivar()">Arquivar</ion-button>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

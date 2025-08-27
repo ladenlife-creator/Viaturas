@@ -1,0 +1,7 @@
+{
+  "name": "Viaturas",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

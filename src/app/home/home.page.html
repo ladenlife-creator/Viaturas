@@ -1,0 +1,131 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Simulador de Importações de Viatura</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-grid>
+    <ion-row class="ion-justify-content-center ion-align-items-center">
+      <!-- Parte centralizada: Seleção e Detalhes da Viatura -->
+      <ion-col size="12" size-md="8" size-lg="6">
+        <ion-card class="full-height-card">
+          <ion-card-header>
+            <ion-card-title>Importação de Viaturas</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+
+            <!-- Proveniência da Viatura -->
+            <ion-item>
+              <ion-label>Proveniência da Viatura</ion-label>
+            </ion-item>
+            <ion-segment [(ngModel)]="provenienciaSelecionada" (ionChange)="atualizarDespesas()">
+              <ion-segment-button value="japao">
+                <ion-icon name="earth-outline" size="large"></ion-icon>
+                <ion-label>Japão</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="eua">
+                <ion-icon name="flag-outline" size="large"></ion-icon>
+                <ion-label>EUA</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="outra">
+                <ion-icon name="globe-outline" size="large"></ion-icon>
+                <ion-label>Outra</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <!-- Tipo de Viatura -->
+            <ion-item>
+              <ion-label>Tipo de Viatura</ion-label>
+            </ion-item>
+            <ion-segment [(ngModel)]="tipoViaturaSelecionado" (ionChange)="atualizarDespesas()">
+              <ion-segment-button value="turismo">
+                <ion-icon name="car-outline" size="large"></ion-icon>
+                <ion-label>Turismo</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="pickup">
+                <ion-icon name="construct-outline" size="large"></ion-icon>
+                <ion-label>Pickup</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="autocarro">
+                <ion-icon name="bus-outline" size="large"></ion-icon>
+                <ion-label>Autocarro</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="camiao">
+                <ion-icon name="cube-outline" size="large"></ion-icon>
+                <ion-label>Caminhão</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="moto">
+                <ion-icon name="bicycle-outline" size="large"></ion-icon>
+                <ion-label>Moto</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <!-- Cilindrada do Motor -->
+            <ion-item>
+              <ion-label>Cilindrada do Motor (Cc)</ion-label>
+            </ion-item>
+            <ion-segment [(ngModel)]="cilindradaSelecionada" (ionChange)="atualizarDespesas()">
+              <ion-segment-button value="inferior-1.0">
+                <ion-icon name="speedometer-outline" size="large"></ion-icon>
+                <ion-label>&lt; 1.0</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="1.0-1.5">
+                <ion-icon name="speedometer-outline" size="large"></ion-icon>
+                <ion-label>1.0 - 1.5</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="1.5-3.0">
+                <ion-icon name="speedometer-outline" size="large"></ion-icon>
+                <ion-label>1.5 - 3.0</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="superior-3.0">
+                <ion-icon name="speedometer-outline" size="large"></ion-icon>
+                <ion-label>&gt; 3.0</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <!-- Moeda -->
+            <ion-item>
+              <ion-label>Moeda</ion-label>
+            </ion-item>
+            <ion-segment [(ngModel)]="moedaSelecionada" (ionChange)="atualizarDespesas()">
+              <ion-segment-button value="USD">
+                <ion-icon name="logo-usd" size="large"></ion-icon>
+                <ion-label>USD</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="EUR">
+                <ion-icon name="logo-euro" size="large"></ion-icon>
+                <ion-label>EUR</ion-label>
+              </ion-segment-button>
+              <ion-segment-button value="ZAR">
+                <ion-icon name="cash-outline" size="large"></ion-icon>
+                <ion-label>ZAR</ion-label>
+              </ion-segment-button>
+            </ion-segment>
+
+            <!-- Ano de Fabrico -->
+            <ion-item>
+              <ion-label>Ano de Fabrico</ion-label>
+              <ion-select [(ngModel)]="anoFabricoSelecionado" (ionChange)="atualizarDespesas()" interface="popover"> <!-- Usando interface="popover" -->
+                <ion-select-option *ngFor="let ano of anosFabrico" [value]="ano">
+                  {{ ano }}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+            
+
+            <!-- Preço CIF -->
+            <ion-item>
+              <ion-label>Preço CIF</ion-label>
+              <ion-input type="number" [(ngModel)]="precoCIF" (ionChange)="atualizarDespesas()"></ion-input>
+            </ion-item>
+
+            <!-- Botões de Ação -->
+            <ion-button expand="full" (click)="mostrarResultados()">Ver Resultados</ion-button>
+            
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>
